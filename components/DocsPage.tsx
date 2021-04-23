@@ -6,7 +6,7 @@ import { HamburgerMenuIcon } from '@radix-ui/react-icons';
 import { ScrollArea } from '../components/ScrollArea';
 import { RadixLogo } from './RadixLogo';
 import { ThemeToggle } from '@components/ThemeToggle';
-import { allDocsRoutes, docsRoutes } from '@lib/docsRoutes';
+import { allPrimitivesRoutes, primitivesRoutes } from '@lib/primitivesRoutes';
 
 export function DocsPage({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -28,9 +28,9 @@ export function DocsPage({ children }: { children: React.ReactNode }) {
     editUrl = `${GITHUB_URL}/${REPO_NAME}/edit/main/data/${currentPageSlug}/${routerSlug[1]}.mdx`;
   }
 
-  const currentPageIndex = allDocsRoutes.findIndex((page) => page.slug === currentPageSlug);
-  const previous = allDocsRoutes[currentPageIndex - 1];
-  const next = allDocsRoutes[currentPageIndex + 1];
+  const currentPageIndex = allPrimitivesRoutes.findIndex((page) => page.slug === currentPageSlug);
+  const previous = allPrimitivesRoutes[currentPageIndex - 1];
+  const next = allPrimitivesRoutes[currentPageIndex + 1];
 
   React.useEffect(() => {
     const handleRouteChange = () => setIsOpen(false);
@@ -123,7 +123,7 @@ export function DocsPage({ children }: { children: React.ReactNode }) {
               },
             }}
           >
-            {docsRoutes.map((section) => (
+            {primitivesRoutes.map((section) => (
               <Box key={section.label} css={{ mb: '$4' }}>
                 <NavHeading>{section.label}</NavHeading>
                 {section.pages.map((page) => {
