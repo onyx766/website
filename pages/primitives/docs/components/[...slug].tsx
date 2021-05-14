@@ -68,11 +68,11 @@ export default function ComponentsDoc({ frontmatter, code }: Doc) {
 }
 
 export async function getStaticPaths() {
-  const frontmatters = getAllFrontmatter('primitives/docs/components');
+  const frontmatters = getAllFrontmatter('primitives/components');
 
   return {
     paths: frontmatters.map((frontmatter) => ({
-      params: { slug: frontmatter.slug.replace('primitives/docs/components/', '').split('/') },
+      params: { slug: frontmatter.slug.replace('primitives/components/', '').split('/') },
     })),
     fallback: false,
   };
@@ -80,7 +80,7 @@ export async function getStaticPaths() {
 
 export async function getStaticProps(context) {
   const { frontmatter, code } = await getMdxBySlug(
-    'primitives/docs/components/',
+    'primitives/components/',
     context.params.slug.join('/')
   );
   const [componentName, componentVersion] = context.params.slug;
@@ -88,7 +88,7 @@ export async function getStaticProps(context) {
   const extendedFrontmatter = {
     ...frontmatter,
     version: componentVersion,
-    versions: getAllVersionsFromPath(`primitives/docs/components/${componentName}`),
+    versions: getAllVersionsFromPath(`primitives/components/${componentName}`),
   };
 
   return { props: { frontmatter: extendedFrontmatter, code } };
