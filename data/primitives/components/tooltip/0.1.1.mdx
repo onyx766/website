@@ -12,10 +12,6 @@ aria: https://www.w3.org/TR/wai-aria-practices-1.2/#tooltip
   receives keyboard focus or the mouse hovers over it.
 </Description>
 
-<HeroContainer>
-  <TooltipDemo />
-</HeroContainer>
-
 ```jsx hero template=Tooltip
 
 ```
@@ -303,7 +299,7 @@ import * as Tooltip from '@radix-ui/react-tooltip';
 export default () => (
   <Tooltip.Root>
     <Tooltip.Trigger __asChild__>
-      <span>
+      <span tabIndex={0}>
         <button disabled style={{ __pointerEvents__: 'none' }}>
           …
         </button>
